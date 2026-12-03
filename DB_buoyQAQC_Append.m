@@ -9,7 +9,8 @@ clc; clear;
 % Table names
 tblNames = { ...
     ... Clim data
-    'ARTG_pb2_sbe37btm1', ...
+    'ARTG_pb2_sbe37btm1', 'ARTG_pb2_sbe37sfc', ...
+    'CLIS_pb2_sbe37btm1', 'CLIS_pb2_sbe37sfc', ...
     'EXRX_pb2_sbe37btm1', 'EXRX_pb2_sbe37btm2', 'EXRX_pb2_sbe37mid', 'EXRX_pb2_sbe37sfc', ...
     'WLIS_pb2_sbe37btm1', 'WLIS_pb2_sbe37btm2', 'WLIS_pb2_sbe37mid', 'WLIS_pb2_sbe37sfc', ...
     ... Met data
@@ -31,16 +32,16 @@ connQ = postgresql(username,password,'Server','merlin.dms.uconn.edu', ...
 
 % Append new data to the "buoyQAQC" database
 for i = 1:length(tblNames)
-    if i <= 9
+    if i <= 12
         % Save new clim data
         [dbname, d] = SaveNewClimData(conn, connQ, tblNames{i});
-    elseif i > 9 && i <= 13
+    elseif i > 12 && i <= 16
         % Save new met data
         [dbname, d] = SaveNewMetData(conn, connQ, tblNames{i});
-    elseif i > 13 && i <= 16
+    elseif i > 16 && i <= 19
         % Save new wave data
         [dbname, d] = SaveNewWaveData(conn, connQ, tblNames{i});
-    elseif i > 16 && i <= 19
+    elseif i > 19 && i <= 22
         % Save new ADCP data
         [dbname, d] = SaveNewADCPData(conn, connQ, tblNames{i});
     else

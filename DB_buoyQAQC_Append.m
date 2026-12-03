@@ -9,11 +9,9 @@ clc; clear;
 % Table names
 tblNames = { ...
     ... Clim data
-    'ARTG_pb2_sbe37btm1','ARTG_pb2_sbe37sfc_arch1', ...
-    'CLIS_pb2_sbe37btm1_arch1','CLIS_pb2_sbe37sfc_arch1', ...
-    'EXRX_pb2_sbe37btm1','EXRX_pb2_sbe37btm2_arch1', ...
-    'EXRX_pb2_sbe37mid_arch1', 'EXRX_pb2_sbe37sfc_arch1', ...
-    'WLIS_pb2_sbe37btm1','WLIS_pb2_sbe37mid','WLIS_pb2_sbe37sfc', ...
+    'ARTG_pb2_sbe37btm1', ...
+    'EXRX_pb2_sbe37btm1', 'EXRX_pb2_sbe37btm2', 'EXRX_pb2_sbe37mid', 'EXRX_pb2_sbe37sfc', ...
+    'WLIS_pb2_sbe37btm1', 'WLIS_pb2_sbe37btm2', 'WLIS_pb2_sbe37mid', 'WLIS_pb2_sbe37sfc', ...
     ... Met data
     'ARTG_pb1_metSens','CLIS_pb1_metSens','EXRX_pb1_metSens','WLIS_pb4_metSens', ...
     ... Wave data
@@ -21,7 +19,7 @@ tblNames = { ...
     ... ADCP data
     'clis_cr1xPB4_adcpDat','EXRX_pb1_adcpDat','WLIS_pb1_adcpDat', ...
     ... Nutr data
-    'ARTG_pb1_PARdenDat','ARTG_pb1_sbeECOFL','ARTG_pb1_sbeECONTU'};
+    'ARTG_pb4_PARdenDat','ARTG_pb4_sbeECOFL','ARTG_pb4_sbeECONTU'};
 
 % Connect to PostgreSQL
 username = 'lisicos';
@@ -33,16 +31,16 @@ connQ = postgresql(username,password,'Server','merlin.dms.uconn.edu', ...
 
 % Append new data to the "buoyQAQC" database
 for i = 1:length(tblNames)
-    if i <= 11
+    if i <= 9
         % Save new clim data
         [dbname, d] = SaveNewClimData(conn, connQ, tblNames{i});
-    elseif i > 11 && i <= 15
+    elseif i > 9 && i <= 13
         % Save new met data
         [dbname, d] = SaveNewMetData(conn, connQ, tblNames{i});
-    elseif i > 15 && i <= 18
+    elseif i > 13 && i <= 16
         % Save new wave data
         [dbname, d] = SaveNewWaveData(conn, connQ, tblNames{i});
-    elseif i > 18 && i <= 21
+    elseif i > 16 && i <= 19
         % Save new ADCP data
         [dbname, d] = SaveNewADCPData(conn, connQ, tblNames{i});
     else
@@ -310,7 +308,6 @@ if contains(tbl, 'PAR')
     QAQC = load('QAQC_E1_WQ.mat');
 elseif contains(tbl, 'FL')
     dT(:, {'Date','EST'}) = [];
-    dT = renamevars(dT,'chl_ug/L','chl_ugL');
     tvar = 'FL';
     QAQC = load('QAQC_E1_WQ.mat');
 elseif contains(tbl, 'NTU')
